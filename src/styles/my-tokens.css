@@ -1,0 +1,264 @@
+/* ============================================================
+   MY TOKENS PAGE STYLES
+   ============================================================ */
+
+.my-tokens-page {
+  max-width: 1100px;
+}
+
+/* Search and filter bar */
+.tokens-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-6);
+  flex-wrap: wrap;
+}
+
+.search-input-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+.search-input {
+  padding-left: 38px;
+}
+
+/* Token Cards Grid */
+.tokens-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--sp-5);
+}
+
+.token-card {
+  background: rgba(13, 13, 43, 0.6);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: all var(--t-normal);
+  backdrop-filter: blur(10px);
+  animation: fadeIn 0.4s ease both;
+}
+
+.token-card:hover {
+  border-color: rgba(123, 47, 255, 0.3);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg), var(--glow-purple-sm);
+}
+
+.token-card-header {
+  padding: var(--sp-5);
+  background: linear-gradient(135deg, rgba(123, 47, 255, 0.06) 0%, rgba(37, 99, 235, 0.04) 100%);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+.token-card-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, rgba(123, 47, 255, 0.25), rgba(37, 99, 235, 0.2));
+  border: 1px solid rgba(123, 47, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--ritual-violet);
+  flex-shrink: 0;
+  letter-spacing: -0.02em;
+}
+
+.token-card-title-group {
+  flex: 1;
+  min-width: 0;
+}
+
+.token-card-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.token-card-symbol {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ritual-cyan);
+  background: rgba(0, 217, 255, 0.08);
+  border: 1px solid rgba(0, 217, 255, 0.2);
+  border-radius: var(--radius-full);
+}
+
+.token-card-body {
+  padding: var(--sp-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.token-detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+.token-detail-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.token-detail-value {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  text-align: right;
+  word-break: break-all;
+}
+
+.token-detail-value.highlight {
+  color: var(--ritual-cyan);
+}
+
+.token-detail-value.success {
+  color: var(--text-success);
+}
+
+.token-card-footer {
+  padding: var(--sp-4) var(--sp-5);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+.token-etherscan-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: all var(--t-fast);
+}
+
+.token-etherscan-link:hover {
+  color: var(--ritual-cyan);
+  border-color: rgba(0, 217, 255, 0.3);
+  background: rgba(0, 217, 255, 0.05);
+}
+
+/* Add Token Form */
+.add-token-panel {
+  background: rgba(13, 13, 43, 0.5);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  margin-bottom: var(--sp-6);
+  backdrop-filter: blur(10px);
+}
+
+.add-token-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-4) var(--sp-6);
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all var(--t-fast);
+  text-align: left;
+}
+
+.add-token-toggle:hover {
+  background: var(--bg-glass);
+  color: var(--text-primary);
+}
+
+.add-token-chevron {
+  font-size: 0.75rem;
+  transition: transform var(--t-fast);
+  color: var(--text-muted);
+}
+
+.add-token-chevron.open {
+  transform: rotate(180deg);
+}
+
+.add-token-form-body {
+  padding: var(--sp-5) var(--sp-6);
+  border-top: 1px solid var(--border-subtle);
+  animation: fadeIn 0.2s ease;
+}
+
+.add-token-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: var(--sp-3);
+  align-items: end;
+}
+
+/* Deploy prompt */
+.deploy-prompt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-5);
+  background: rgba(123, 47, 255, 0.05);
+  border: 1px solid rgba(123, 47, 255, 0.15);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--sp-5);
+  flex-wrap: wrap;
+}
+
+.deploy-prompt-text {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+  .add-token-grid { grid-template-columns: 1fr; }
+  .tokens-toolbar { flex-direction: column; align-items: stretch; }
+  .search-input-wrap { min-width: 100%; }
+}

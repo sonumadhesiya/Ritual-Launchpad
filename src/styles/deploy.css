@@ -1,0 +1,432 @@
+/* ============================================================
+   DEPLOY TOKEN PAGE STYLES
+   ============================================================ */
+
+.deploy-page {
+  max-width: 1200px;
+}
+
+.deploy-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-6);
+  margin-top: var(--sp-8);
+}
+
+/* Form Panel */
+.form-panel {
+  background: rgba(13, 13, 43, 0.5);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.panel-header {
+  padding: var(--sp-5) var(--sp-6);
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(123, 47, 255, 0.04);
+}
+
+.panel-header h2 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.panel-header p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.panel-body {
+  padding: var(--sp-6);
+}
+
+.deploy-form {}
+
+.form-group {
+  margin-bottom: var(--sp-5);
+}
+
+.form-label {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: var(--sp-2);
+}
+
+.form-required {
+  color: var(--ritual-purple);
+}
+
+.form-hint {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: var(--sp-1);
+  line-height: 1.5;
+}
+
+/* Contract Info Box */
+.contract-info-box {
+  background: rgba(123, 47, 255, 0.06);
+  border: 1px solid rgba(123, 47, 255, 0.15);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-4);
+  margin-bottom: var(--sp-5);
+}
+
+.contract-info-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ritual-violet);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--sp-3);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.contract-info-items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.contract-info-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.contract-info-item::before {
+  content: '✓';
+  color: var(--text-success);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Submit Button Full Width */
+.deploy-submit-btn {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.deploy-submit-btn .btn-shimmer {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  animation: shimmerPass 2s ease-in-out infinite;
+}
+
+@keyframes shimmerPass {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* Contract Output Panel */
+.contract-panel {
+  background: rgba(13, 13, 43, 0.5);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+}
+
+.contract-panel.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contract-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--sp-12) var(--sp-8);
+  gap: var(--sp-4);
+}
+
+.placeholder-hex {
+  font-size: 4rem;
+  opacity: 0.15;
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+.placeholder-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.placeholder-sub {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  max-width: 280px;
+}
+
+/* Contract Preview */
+.contract-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-4) var(--sp-5);
+  background: rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid var(--border-subtle);
+  gap: var(--sp-4);
+}
+
+.contract-file-name {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ritual-cyan);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.contract-file-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-success);
+  box-shadow: 0 0 6px var(--text-success);
+}
+
+.contract-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.code-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--t-fast);
+}
+
+.code-action-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  border-color: var(--border-default);
+}
+
+.code-action-btn.copied {
+  color: var(--text-success);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.contract-code-block {
+  flex: 1;
+  overflow: auto;
+  background: rgba(0, 0, 0, 0.4);
+  max-height: 420px;
+}
+
+.contract-code {
+  display: block;
+  padding: var(--sp-5);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.7;
+  color: #c9d1d9;
+  white-space: pre;
+  margin: 0;
+}
+
+/* Syntax highlight (basic) */
+.contract-code .kw  { color: #ff7b72; }
+.contract-code .str { color: #a5d6ff; }
+.contract-code .cmt { color: #6e7681; }
+.contract-code .num { color: #79c0ff; }
+
+.contract-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-3) var(--sp-5);
+  background: rgba(0, 0, 0, 0.2);
+  border-top: 1px solid var(--border-subtle);
+  gap: var(--sp-4);
+}
+
+.contract-status {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: 0.75rem;
+  color: var(--text-success);
+  font-weight: 600;
+}
+
+.contract-panel-actions {
+  padding: var(--sp-4) var(--sp-5);
+  display: flex;
+  gap: var(--sp-3);
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Deployment Guide */
+.deploy-guide {
+  margin-top: var(--sp-4);
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  animation: fadeIn 0.3s ease;
+}
+
+.deploy-guide-header {
+  padding: var(--sp-4) var(--sp-5);
+  background: rgba(123, 47, 255, 0.06);
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.deploy-guide-body {
+  padding: var(--sp-4) var(--sp-5);
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.deploy-guide-step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  padding: var(--sp-2) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.deploy-guide-step:last-child { border-bottom: none; }
+
+.step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(123, 47, 255, 0.2);
+  border: 1px solid rgba(123, 47, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--ritual-violet);
+  flex-shrink: 0;
+}
+
+.step-text {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.step-text a {
+  color: var(--ritual-cyan);
+}
+
+/* Benefits Grid */
+.benefits-section {
+  margin-top: var(--sp-8);
+  padding: var(--sp-8);
+  background: rgba(13, 13, 43, 0.4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-5);
+  margin-top: var(--sp-6);
+}
+
+.benefit-item {
+  text-align: center;
+  padding: var(--sp-5) var(--sp-4);
+}
+
+.benefit-icon {
+  font-size: 2rem;
+  margin-bottom: var(--sp-3);
+}
+
+.benefit-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--sp-2);
+}
+
+.benefit-desc {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* Token Preview badge */
+.token-preview-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  background: rgba(0, 217, 255, 0.06);
+  border: 1px solid rgba(0, 217, 255, 0.2);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--sp-5);
+}
+
+.token-preview-sym {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ritual-cyan);
+}
+
+.token-preview-name {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.token-preview-sep {
+  color: var(--border-default);
+}
+
+@media (max-width: 1024px) {
+  .deploy-layout { grid-template-columns: 1fr; }
+  .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .benefits-grid { grid-template-columns: 1fr; }
+}

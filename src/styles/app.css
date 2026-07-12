@@ -1,0 +1,36 @@
+/* ============================================================
+   APP LAYOUT STYLES
+   ============================================================ */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--bg-void);
+  color: var(--text-primary);
+}
+
+.app-content {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  position: relative;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  transition: padding-left var(--t-normal);
+  padding-top: var(--header-height);
+}
+
+/* Spacer for sidebar */
+.main-content.with-sidebar {
+  padding-left: var(--sidebar-width);
+}
+
+@media (max-width: 768px) {
+  .main-content.with-sidebar {
+    padding-left: 0 !important;
+  }
+}
