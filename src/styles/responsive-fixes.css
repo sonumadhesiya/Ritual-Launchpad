@@ -1,0 +1,15 @@
+/* ============================================================
+   RESPONSIVE FIXES (Small-screen hardening)
+   Keep this file for any last-mile responsive adjustments.
+   ============================================================ */
+
+/* Guard against horizontal overflow from fixed/absolute elements */
+html, body {
+  max-width: 100%;
+}
+
+/* Ensure app root doesn’t create accidental scrolling */
+.app {
+  overflow-x: hidden;
+}
+

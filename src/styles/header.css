@@ -213,6 +213,8 @@
   top: calc(100% + 10px);
   right: 0;
   width: 270px;
+  max-width: calc(100vw - 24px);
+
   background: #ffffff;
   border: 1px solid var(--border-default);
   border-radius: var(--radius-xl);
@@ -396,6 +398,12 @@
   .header-inner {
     padding: 0 var(--sp-4);
   }
+
+  /* Keep dropdown readable on small screens */
+  .dropdown-menu {
+    width: min(270px, calc(100vw - 24px));
+  }
+
 
   .header-nav {
     display: none;

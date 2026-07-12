@@ -19,6 +19,8 @@ import Transactions from './pages/Transactions';
 // Styles
 import './styles/global.css';
 import './styles/app.css';
+import './styles/responsive-fixes.css';
+
 
 export default function App() {
   const [account, setAccount] = useState(null);

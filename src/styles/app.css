@@ -15,7 +15,9 @@
   flex: 1;
   width: 100%;
   position: relative;
+  min-width: 0;
 }
+
 
 .main-content {
   flex: 1;
@@ -29,8 +31,14 @@
   padding-left: var(--sidebar-width);
 }
 
+/* Prevent fixed overlays from causing horizontal scroll */
+.app {
+  overflow-x: hidden;
+}
+
 @media (max-width: 768px) {
   .main-content.with-sidebar {
     padding-left: 0 !important;
   }
 }
+
